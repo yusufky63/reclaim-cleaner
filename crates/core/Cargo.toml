@@ -10,21 +10,21 @@ rust-version.workspace = true
 
 [dependencies]
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.154"
+serde_json = "=1.0.157"
 thiserror = "=2.0.21"
 rayon = "=1.12.0"
 parking_lot = "=0.12.5"
-blake3 = "=1.8.7"
-xxhash-rust = { version = "=0.8.19", features = ["xxh3"] }
+blake3 = "=1.8.9"
+xxhash-rust = { version = "=0.8.21", features = ["xxh3"] }
 chrono = { version = "=0.4.45", default-features = false, features = ["clock", "std"] }
-trash = "=5.2.9"
+trash = "=5.4.0"
 png = "=0.18.1"
 base64 = "=0.23.1"
 
 # Win32 bindings are only built for Windows; other platforms use std and /proc.
 [target.'cfg(windows)'.dependencies]
 winreg = "=0.56.0"
-windows = { version = "=0.62.2", features = [
+windows = { version = "=0.101.0", features = [
   "Wdk_Storage_FileSystem",
   "Win32_Foundation",
   "Win32_Graphics_Gdi",
@@ -51,7 +51,7 @@ windows = { version = "=0.62.2", features = [
 
 # The Linux delete walker and system facts use openat, unlinkat, statx and statvfs without unsafe.
 [target.'cfg(target_os = "linux")'.dependencies]
-rustix = { version = "=1.1.5", features = ["fs", "process", "std"] }
+rustix = { version = "=1.1.6", features = ["fs", "process", "std"] }
 
 [dev-dependencies]
 tempfile = "=3.27.0"
